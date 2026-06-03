@@ -3,75 +3,44 @@
 <head>
     <meta charset="UTF-8">
     <title>Hasil Rekomendasi</title>
-
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-
     <style>
-        body {
-            background: #f4f6f9;
-        }
-
-        .card {
-            border-radius: 16px;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
-        }
-
-        .best {
-            background: linear-gradient(135deg, #28a745, #20c997);
-            color: white;
-            border-radius: 16px;
-        }
-        body {
-        min-height: 100vh;
-        background: linear-gradient(135deg, #0f172a, #1e293b, #334155);
-        color: white;
-        }
-
-        .card {
-        border-radius: 18px;
-        background: rgba(255,255,255,0.08);
-        backdrop-filter: blur(12px);
-        border: 1px solid rgba(255,255,255,0.1);
-        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-        }
-
-        .table {
-        color: white;
-        }
-
-        .table thead {
-        background: rgba(255,255,255,0.15);
-        }
-
-        .best {
-        background: linear-gradient(135deg, #22c55e, #16a34a);
-        color: white;
-        border-radius: 18px;
-        box-shadow: 0 10px 25px rgba(34,197,94,0.3);
-        }
-
-        a.btn {
-        border-radius: 12px;
-        }
+        body { min-height: 100vh; background: linear-gradient(135deg, #0f172a, #1e293b, #334155); color: white; }
+        .card { border-radius: 18px; background: rgba(255,255,255,0.08); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+        .table { color: white; }
+        .table thead { background: rgba(255,255,255,0.15); }
+        .best { background: linear-gradient(135deg, #22c55e, #16a34a); color: white; border-radius: 18px; box-shadow: 0 10px 25px rgba(34,197,94,0.3); }
+        a.btn { border-radius: 12px; }
+        .chart-box { max-height: 300px; }
     </style>
 </head>
-
 <body>
-
 <div class="container py-5">
-
     <div class="text-center mb-4">
         <h2>📊 Hasil Rekomendasi Peminatan</h2>
     </div>
 
-    <!-- REKOMENDASI UTAMA -->
     <div class="card best p-4 mb-4">
         <h4>🏆 Rekomendasi Utama: {{ best_name }}</h4>
         <p class="mb-0">Berdasarkan minat dan kemampuan yang Anda pilih</p>
     </div>
 
-    <!-- TABLE -->
-    <div class="card p-3">
+    <div class="row mb-4">
+        <div class="col-md-6 mb-3">
+            <div class="card p-3 h-100">
+                <h5 class="text-center">Bar Chart (Skor)</h5>
+                <div class="chart-box"><canvas id="chartBar"></canvas></div>
+            </div>
+        </div>
+        <div class="col-md-6 mb-3">
+            <div class="card p-3 h-100">
+                <h5 class="text-center">Pie Chart (Proporsi)</h5>
+                <div class="chart-box"><canvas id="chartPie"></canvas></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card p-3 mb-4">
         <table class="table table-hover">
             <thead class="table-dark">
                 <tr>
@@ -81,27 +50,50 @@
                     <th>Deskripsi</th>
                 </tr>
             </thead>
-
             <tbody>
                 {% for item in ranking %}
-                <tr class="{% if loop.index == 1 %}table-success{% endif %}">
+                <tr class="{% if loop.index == 1 %}table-success text-dark{% endif %}">
                     <td>{{ loop.index }}</td>
-                    <td>{{ specializations[item[0]] }}</td>
+                    <td>{{ specialization_info[item[0]]['name'] }}</td>
                     <td>{{ item[1] }}</td>
-                    <td>{{ descriptions[item[0]] }}</td>
+                    <td>{{ specialization_info[item[0]]['description'] }}</td>
                 </tr>
                 {% endfor %}
             </tbody>
         </table>
     </div>
 
-    <div class="text-center mt-3">
-        <a href="/" class="btn btn-secondary">
-            🔙 Kembali
-        </a>
+    <div class="text-center mt-3 gap-2">
+        <a href="/" class="btn btn-secondary mx-1">🔙 Kembali</a>
+        <a href="/about" class="btn btn-info mx-1">💡 Tentang Sistem</a>
     </div>
-
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const labels = {{ labels | safe }};
+const scores = {{ scores | safe }};
+const colors = ['#22c55e', '#3b82f6', '#eab308', '#a855f7', '#ec4899', '#f97316', '#14b8a6'];
+
+// 1. Inisialisasi Bar Chart
+new Chart(document.getElementById('chartBar'), {
+    type: 'bar',
+    data: {
+        labels: labels,
+        datasets: [{ label: 'Skor', data: scores, backgroundColor: colors }]
+    },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+});
+
+// 2. Inisialisasi Pie Chart (Tugas 2)
+new Chart(document.getElementById('chartPie'), {
+    type: 'pie',
+    data: {
+        labels: labels,
+        datasets: [{ data: scores, backgroundColor: colors }]
+    },
+    options: { responsive: true, maintainAspectRatio: false }
+});
+</script>
 </body>
 </html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Tentang Sistem Rekomendasi</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { 
+            min-height: 100vh; 
+            background: linear-gradient(135deg, #0f172a, #1e293b, #334155); 
+            color: white; 
+        }
+        .card { 
+            border-radius: 18px; 
+            background: rgba(255,255,255,0.08); 
+            backdrop-filter: blur(12px); 
+            border: 1px solid rgba(255,255,255,0.1); 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+<body>
+<div class="container py-5" style="max-width: 800px;">
+    <div class="card p-5">
+        <h2 class="text-center mb-4">💡 Cara Kerja Sistem Rekomendasi</h2>
+        <p>Aplikasi ini dibangun untuk membantu mahasiswa menentukan pilihan program studi peminatan berdasarkan metode <strong>Weighted Scoring (Pembobotan Berbasis Aturan)</strong>[cite: 153].</p>
+        
+        <hr class="bg-light">
+        
+        <h4>1. Input Kriteria</h4>
+        <p>Pengguna memilih kriteria berupa minat pemrograman, analisis data, jaringan, ataupun nilai mata kuliah tertentu pada halaman utama[cite: 115].</p>
+        
+        <h4>2. Aturan Rekomendasi (Rules)</h4>
+        <p>Setiap pilihan program peminatan memiliki aturan prasyarat kriteria yang harus dipenuhi[cite: 118]. Jika kriteria yang Anda pilih cocok dengan aturan peminatan tersebut, sistem akan memproses skornya.</p>
+        
+        <h4>3. Akumulasi Bobot Skor</h4>
+        <p>Sistem mengambil nilai bobot yang dimiliki oleh setiap kriteria terpilih, lalu menjumlahkannya secara akumulatif untuk mendapatkan nilai total skor dari masing-masing peminatan[cite: 119].</p>
+        
+        <h4>4. Hasil & Visualisasi</h4>
+        <p>Peminatan dengan total akumulasi nilai tertinggi akan dijadikan sebagai Rekomendasi Utama, diikuti oleh grafik visualisasi skor untuk mempermudah analisis data[cite: 20, 24, 71].</p>
+        
+        <div class="text-center mt-4">
+            <a href="/" class="btn btn-secondary px-4">🔙 Kembali ke Beranda</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>
